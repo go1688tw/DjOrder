@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>媒體庫｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="media">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero admin-hero">
+      <p class="eyebrow">Media lab</p>
+      <h1>媒體庫</h1>
+      <p class="hero-text">管理首頁店家卡片與菜單可引用的圖片。上傳時會先自動壓縮，再送到雲端媒體庫。</p>
+    </section>
+  </header>
+
+  <main class="site-shell media-library-layout">
+    <section class="glass-card media-upload-panel">
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow">Upload</p>
+          <h2>新增圖片</h2>
+        </div>
+        <span id="mediaLimitSummary" class="count-pill">讀取限制中</span>
+      </div>
+
+      <form id="mediaUploadForm" class="review-form admin-form">
+        <label>圖片檔案
+          <input id="mediaFile" class="form-input" type="file" accept="image/jpeg,image/png,image/webp" required>
+        </label>
+        <div class="media-preview media-upload-preview" id="mediaUploadPreview">
+          <span>選擇圖片後預覽</span>
+        </div>
+        <div class="form-grid two">
+          <label>圖片名稱
+            <input id="mediaAlt" class="form-input" type="text" placeholder="首頁封面圖">
+          </label>
+          <label>上傳後處理方式
+            <select id="mediaPublishMode" class="sort-select">
+              <option value="library">先加入本專案媒體庫，稍後套用</option>
+              <option value="applyNow">立即套用到指定位置</option>
+            </select>
+          </label>
+        </div>
+        <div id="mediaApplyFields" class="form-grid two" hidden>
+          <label>圖片用途
+            <select id="mediaUsageType" class="sort-select">
+              <option value="restaurantCover">首頁店家卡片</option>
+              <option value="restaurantOrder">點餐頁店家圖</option>
+              <option value="menuItem">菜單餐點圖</option>
+            </select>
+          </label>
+          <label>店家
+            <select id="mediaRestaurantId" class="sort-select">
+              <option value="">請選擇店家</option>
+            </select>
+          </label>
+          <label id="mediaMenuField" hidden>菜單項目
+            <select id="mediaMenuItemId" class="sort-select"></select>
+          </label>
+        </div>
+        <button id="mediaUploadSubmit" class="btn primary" type="submit">上傳到媒體庫</button>
+        <p id="mediaStatus" class="decode-status">圖片會先在瀏覽器自動縮圖壓縮；可先入本專案媒體庫，或立即套用後公開顯示。</p>
+      </form>
+    </section>
+
+    <section class="media-library-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Library</p>
+        <h2>首頁圖片與媒體清單</h2>
+        <p id="mediaSummary" class="result-summary">載入媒體中...</p>
+      </div>
+      <div id="mediaGrid" class="media-library-grid"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/media.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>訂餐完成｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="thanks">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero">
+      <p class="eyebrow">Order received</p>
+      <h1>訂餐完成</h1>
+      <p class="hero-text">你的訂單已送出，這裡保留本次提交摘要。</p>
+    </section>
+  </header>
+
+  <main class="site-shell thanks-layout">
+    <section class="glass-card thanks-panel">
+      <div class="thanks-orbit" aria-hidden="true">
+        <span></span>
+        <strong>OK</strong>
+      </div>
+      <p class="eyebrow" id="thanksDateLabel">Today</p>
+      <h2 id="thanksTitle">已收到訂單</h2>
+      <p id="thanksMeta" class="meta">正在讀取訂單摘要。</p>
+      <p id="thanksSyncStatus" class="decode-status">正在確認同步狀態。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="order.html">返回今日訂餐</a>
+        <a class="btn ghost" href="../index.html">返回首頁</a>
+      </div>
+    </section>
+
+    <section class="glass-card thanks-summary-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Summary</p>
+        <h2>訂單摘要</h2>
+      </div>
+      <div class="order-stat-grid" aria-live="polite">
+        <div class="metric-card">
+          <span>總金額</span>
+          <strong id="thanksTotalAmount">$0</strong>
+        </div>
+        <div class="metric-card">
+          <span>餐點數量</span>
+          <strong id="thanksTotalQuantity">0</strong>
+        </div>
+        <div class="metric-card">
+          <span>訂購項目</span>
+          <strong id="thanksItemCount">0</strong>
+        </div>
+      </div>
+      <div id="thanksOrderInfo" class="thanks-info-grid"></div>
+      <div id="thanksItemList" class="thanks-item-list"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/thanks.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

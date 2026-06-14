@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>店家菜單｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="menus">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero admin-hero">
+      <p class="eyebrow">Admin menu</p>
+      <h1>店家與菜單管理</h1>
+      <p class="hero-text">管理首頁店家資料、顯示狀態與每間店的 MENU。變更會先存入前端資料庫暫存。</p>
+    </section>
+  </header>
+
+  <main class="site-shell admin-layout">
+    <section class="control-panel glass-card admin-toolbar">
+      <label for="adminRestaurantSearch">搜尋店家</label>
+      <div class="search-box">
+        <input id="adminRestaurantSearch" type="search" placeholder="輸入店名、類型、地址或電話">
+        <button id="clearAdminSearch" type="button">清除</button>
+      </div>
+      <div class="admin-actions-row">
+        <button id="newRestaurant" class="btn primary" type="button">新增店家</button>
+        <span id="adminSummary" class="count-pill">載入中</span>
+      </div>
+    </section>
+
+    <section class="admin-list-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Restaurants</p>
+        <h2>首頁店家資料</h2>
+      </div>
+      <div id="adminRestaurantList" class="admin-restaurant-list"></div>
+    </section>
+
+    <section class="glass-card admin-editor menu-editor">
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow">Menu</p>
+          <h2 id="menuEditorTitle">菜單資料</h2>
+        </div>
+        <button id="newMenuItem" class="btn ghost" type="button">新增餐點</button>
+      </div>
+      <div id="menuList" class="menu-item-list"></div>
+
+      <form id="menuItemForm" class="review-form admin-form">
+        <input id="menuItemId" type="hidden">
+        <div class="form-grid three">
+          <label>餐點名稱
+            <input id="menuItemName" class="form-input" type="text" required>
+          </label>
+          <label>規格
+            <select id="menuItemSize" class="sort-select" required></select>
+          </label>
+          <label>類型
+            <select id="menuItemCategory" class="sort-select" required></select>
+          </label>
+        </div>
+        <div class="form-grid three">
+          <label>價格
+            <input id="menuItemPrice" class="form-input" type="number" min="0" step="1" required>
+          </label>
+          <label>排序
+            <input id="menuItemSortOrder" class="form-input" type="number" min="0" step="1">
+          </label>
+        </div>
+        <label>餐點描述
+          <textarea id="menuItemDescription" rows="2" placeholder="份量、口味、備註"></textarea>
+        </label>
+        <div class="admin-actions-row">
+          <button class="btn primary" type="submit">儲存餐點</button>
+          <button id="deleteMenuItem" class="btn ghost" type="button">刪除餐點</button>
+        </div>
+        <p id="menuStatus" class="decode-status">餐點會依目前選取店家關聯。</p>
+      </form>
+    </section>
+
+    <section class="glass-card admin-editor restaurant-editor">
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow">Restaurant data</p>
+          <h2 id="restaurantEditorTitle">選擇店家</h2>
+        </div>
+        <label class="toggle-line">
+          <input id="restaurantIsActive" type="checkbox">
+          <span>首頁顯示</span>
+        </label>
+      </div>
+
+      <form id="adminRestaurantForm" class="review-form admin-form">
+        <input id="restaurantId" type="hidden">
+        <div class="form-grid two">
+          <label>店名
+            <input id="restaurantName" class="form-input" type="text" required>
+          </label>
+          <label>餐飲類型
+            <input id="restaurantCategory" class="form-input" type="text" required>
+          </label>
+        </div>
+        <label>地址
+          <input id="restaurantAddress" class="form-input" type="text" placeholder="例如：西門路二段40號">
+        </label>
+        <div class="admin-actions-row inline-tools">
+          <button id="geocodeAddress" class="btn ghost" type="button">地址轉座標</button>
+          <span id="geoStatus" class="decode-status">輸入地址後可轉換距離、經緯度與 Google Maps 連結。</span>
+        </div>
+        <div class="form-grid two">
+          <label>電話
+            <input id="restaurantPhone" class="form-input" type="text">
+          </label>
+          <label>營業時間
+            <input id="restaurantBusinessHours" class="form-input" type="text">
+          </label>
+        </div>
+        <div class="form-grid three">
+          <label>距離 km
+            <input id="restaurantDistance" class="form-input" type="number" min="0" step="0.01">
+          </label>
+          <label>緯度
+            <input id="restaurantLat" class="form-input" type="number" step="0.000001">
+          </label>
+          <label>經度
+            <input id="restaurantLng" class="form-input" type="number" step="0.000001">
+          </label>
+        </div>
+        <label>Google Maps 連結
+          <input id="restaurantMapUrl" class="form-input" type="url">
+        </label>
+        <section class="media-picker">
+          <div class="media-preview" id="restaurantCoverPreview">
+            <span>未選圖片</span>
+          </div>
+          <label>首頁卡片圖片
+            <select id="restaurantCoverImageId" class="sort-select"></select>
+          </label>
+          <div class="form-grid two">
+            <label>新增媒體圖片 URL
+              <input id="newMediaUrl" class="form-input" type="url" placeholder="https://...">
+            </label>
+            <label>圖片說明
+              <input id="newMediaAlt" class="form-input" type="text" placeholder="店家封面圖">
+            </label>
+          </div>
+          <button id="addRestaurantMedia" class="btn ghost" type="button">加入媒體庫並套用</button>
+        </section>
+        <label>標籤
+          <input id="restaurantTags" class="form-input" type="text" placeholder="用逗號分隔，例如：便當, 外帶, 午餐">
+        </label>
+        <label>描述
+          <textarea id="restaurantDescription" rows="3" placeholder="店家特色、外送狀態或備註"></textarea>
+        </label>
+        <div class="form-grid two">
+          <label class="toggle-line boxed">
+            <input id="restaurantTakeout" type="checkbox">
+            <span>外帶候選</span>
+          </label>
+          <label class="toggle-line boxed">
+            <input id="restaurantDelivery" type="checkbox">
+            <span>外送需確認</span>
+          </label>
+          <label class="toggle-line boxed">
+            <input id="restaurantExcludeVote" type="checkbox">
+            <span>不參加投票</span>
+          </label>
+        </div>
+        <div class="admin-actions-row">
+          <button class="btn primary" type="submit">儲存店家</button>
+          <button id="deleteRestaurant" class="btn ghost" type="button">刪除店家</button>
+        </div>
+        <p id="restaurantStatus" class="decode-status">選擇左側店家後即可編輯。</p>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/menus.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

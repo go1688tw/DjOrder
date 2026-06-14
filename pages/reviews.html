@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>餐飲評價｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="reviews">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero">
+      <p class="eyebrow">Reviews</p>
+      <h1>餐飲評價</h1>
+      <p class="hero-text">針對當日餐點與餐飲店給予 1-5 星評價與內容。</p>
+    </section>
+  </header>
+
+  <main class="site-shell reviews-layout">
+    <section class="glass-card reviews-form-panel">
+      <div class="section-heading">
+        <p class="eyebrow" id="reviewDateLabel">Today</p>
+        <h2>送出評價</h2>
+      </div>
+      <form id="foodReviewForm" class="review-form admin-form">
+        <div class="form-grid two">
+          <label>評價店家
+            <select id="reviewRestaurantSelect" class="form-input" required></select>
+          </label>
+          <label>評價對象
+            <select id="reviewTargetType" class="form-input">
+              <option value="restaurant">餐飲店整體</option>
+              <option value="menuItem">餐點品項</option>
+            </select>
+          </label>
+        </div>
+        <label id="reviewMenuLabel">餐點
+          <select id="reviewMenuSelect" class="form-input"></select>
+        </label>
+        <div class="form-grid two">
+          <label>評星
+            <select id="foodReviewRating" class="form-input" required>
+              <option value="">請選擇星數</option>
+              <option value="5">5.0 星</option>
+              <option value="4.5">4.5 星</option>
+              <option value="4">4.0 星</option>
+              <option value="3.5">3.5 星</option>
+              <option value="3">3.0 星</option>
+              <option value="2.5">2.5 星</option>
+              <option value="2">2.0 星</option>
+              <option value="1.5">1.5 星</option>
+              <option value="1">1.0 星</option>
+            </select>
+          </label>
+          <label>暱稱
+            <input id="foodReviewNickname" class="form-input" type="text" maxlength="24" placeholder="可留空匿名">
+          </label>
+        </div>
+        <label>評價內容
+          <textarea id="foodReviewContent" rows="5" placeholder="寫下口味、份量、速度、外帶外送或今天餐點感想" required></textarea>
+        </label>
+        <p id="foodReviewStatus" class="decode-status">評價送出後會同步顯示於首頁評論與數據統計。</p>
+        <div class="hero-actions">
+          <button class="btn primary" type="submit">送出評價</button>
+          <a class="btn ghost" href="../index.html">看首頁評論</a>
+          <a class="btn ghost" href="statistics.html">看數據統計</a>
+        </div>
+      </form>
+    </section>
+
+    <section class="glass-card reviews-context-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Today</p>
+        <h2 id="reviewsTodayRestaurant">讀取今日店家中</h2>
+      </div>
+      <p id="reviewsTodayMeta" class="meta">若尚未確認今日餐飲，可先選擇任一店家評價。</p>
+      <div class="order-menu-grid" id="reviewsMenuPreview"></div>
+    </section>
+
+    <section class="glass-card reviews-list-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Latest</p>
+        <h2>最新評價</h2>
+      </div>
+      <p id="reviewsSummary" class="decode-status">讀取評價中。</p>
+      <div id="reviewsList" class="review-list"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/reviews.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

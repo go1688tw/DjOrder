@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投票｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="vote">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero vote-hero">
+      <p class="eyebrow">Vote</p>
+      <h1>投今天想吃的店</h1>
+      <p class="hero-text">選一間餐飲店送出偏好，公開頁只確認你的選擇，不顯示即時票數。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#voteStation">開始投票</a>
+        <span class="count-pill" id="voteDateLabel">今日</span>
+      </div>
+    </section>
+  </header>
+
+  <main class="site-shell vote-layout" id="voteStation">
+    <section class="control-panel glass-card vote-controls">
+      <label for="voteSearch">搜尋候選店</label>
+      <div class="search-box">
+        <input id="voteSearch" type="search" placeholder="輸入店名、類型、地址或標籤">
+        <button id="clearVoteSearch" type="button">清除</button>
+      </div>
+      <div class="filter-board vote-filter-board">
+        <div>
+          <span class="filter-label">餐飲類型</span>
+          <div id="voteCategoryChips" class="chip-row" aria-label="投票餐飲類型篩選"></div>
+        </div>
+        <div>
+          <span class="filter-label" for="voteSortMode">排序</span>
+          <select id="voteSortMode" class="sort-select" aria-label="投票候選排序">
+            <option value="distance">距離最近</option>
+            <option value="name">店名 A-Z</option>
+            <option value="category">類型排序</option>
+          </select>
+        </div>
+      </div>
+      <p id="voteResultSummary" class="result-summary">載入候選店中...</p>
+    </section>
+
+    <section class="vote-stage">
+      <div class="section-heading">
+        <p class="eyebrow">Candidates</p>
+        <h2>點一下卡片，讓今天的午餐往那裡靠近</h2>
+      </div>
+      <div id="voteRestaurantGrid" class="restaurant-grid vote-grid"></div>
+    </section>
+
+    <aside class="glass-card vote-panel" aria-label="投票送出">
+      <p class="eyebrow">Your pick</p>
+      <h2 id="selectedVoteTitle">先選一間店</h2>
+      <p id="selectedVoteMeta" class="meta">選取候選店後，這裡會顯示店家摘要與送出按鈕。</p>
+
+      <div class="vote-preview-map" aria-hidden="true">
+        <div class="mini-map-grid"></div>
+        <div class="mini-map-pin" id="voteMiniMapPin"></div>
+      </div>
+
+      <form id="voteForm" class="review-form vote-form">
+        <label for="voterName">你的名字或暱稱</label>
+        <input id="voterName" class="form-input" type="text" maxlength="24" placeholder="可留空匿名">
+        <input id="selectedRestaurantId" type="hidden">
+        <button class="btn primary full" type="submit">送出這一票</button>
+        <p id="voteStatus" class="decode-status">每個瀏覽器每天預設保留最新一次選擇，可再次送出覆蓋。</p>
+      </form>
+
+      <div id="myVoteReceipt" class="vote-receipt" hidden>
+        <span>已收到</span>
+        <strong id="myVoteRestaurant">候選店</strong>
+        <small id="myVoteTime"></small>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/votes.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

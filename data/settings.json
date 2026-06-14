@@ -1,0 +1,54 @@
+{
+  "passwordSecurity": {
+    "algorithm": "PBKDF2-SHA256",
+    "iterations": 120000,
+    "salt": "tu5fdw2BMxgsUcrZoIRK2g==",
+    "hash": "s9Hil9+dXoobPrzhTtvRPhxXlCCgDGLf+BIFqGNXjGQ=",
+    "note": "管理密碼不以明文保存；前端輸入密碼後以 PBKDF2-SHA256 比對 salt/hash。"
+  },
+  "encryptedAdminChallenge": {
+    "encrypted": true,
+    "algorithm": "AES-GCM",
+    "kdf": "PBKDF2-SHA256",
+    "iterations": 120000,
+    "salt": "2WcSoqqwukjjFopcThEYWg==",
+    "iv": "3jWmarDsi+DBQoF8",
+    "tag": "2OFOxtUxWqZ0mo4Fuhla/g==",
+    "cipherText": "InwTrFL43/5/H5VSkSzuhM2gJ8tqm8F8UW/YuNFyJ3rdHccBwu5TrVXpmsYms5tqumx5nUyklcuy7u8081JXQ06kaF+KUOfcW1C96DXeC0m96XRTiaz91IWxR3czIfsOMPcb+P7N32dJoUHXAe4pJ2B7sTeYZoZwF6lDATGd1khBqk4w4IGKpTwt8gv3NQeUhoGlYo2IDBgb6mKqRL9Qiw2t2lvazofW2arxzeWMgBL9W0DG/w46"
+  },
+  "deliveryCenter": {
+    "label": "台南市中西區西門路二段40號",
+    "lat": 22.9952867,
+    "lng": 120.19939,
+    "radiusKm": 5
+  },
+  "mediaLimits": {
+    "maxSizeKb": 1024,
+    "maxWidth": 1600,
+    "maxHeight": 1200,
+    "allowedTypes": ["image/jpeg", "image/png", "image/webp"],
+    "compression": {
+      "enabled": true,
+      "mimeType": "image/jpeg",
+      "quality": 0.82,
+      "minQuality": 0.58,
+      "qualityStep": 0.08
+    }
+  },
+  "googleSheets": {
+    "enabled": true,
+    "scriptUrl": "https://script.google.com/macros/s/AKfycbwY59twCn_q32bmPUUSE5KcQwo7sdkVQEAy7v6PIyAosnWUnf5mGDU05OMK65KCBPeELQ/exec",
+    "timeoutMs": 15000,
+    "allowAdminIniFallbackOnRemoteTimeout": true,
+    "forms": {
+      "restaurantIntake": "",
+      "menuIntake": "",
+      "mediaUpload": "",
+      "reviewFallback": "",
+      "voteFallback": "",
+      "orderFallback": ""
+    },
+    "imageMode": "appsScriptProxy"
+  },
+  "dataSourceNotes": "餐飲店初版資料由 OpenStreetMap / Overpass API 以西門路二段40號近似座標方圓5公里查詢；外送／外帶標記為候選，實際狀態需後續以店家電話或外送平台確認。"
+}

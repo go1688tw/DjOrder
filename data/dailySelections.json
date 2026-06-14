@@ -1,0 +1,24 @@
+[
+  {
+    "id": "daily_2026_06_02",
+    "date": "2026-06-02",
+    "restaurantId": "rest_001",
+    "selectionMode": "manual",
+    "voteSummary": {},
+    "confirmedBy": "admin",
+    "confirmedAt": "2026-06-02T05:00:55.095Z",
+    "isConfirmed": true,
+    "updatedAt": "2026-06-02T05:00:55.095Z"
+  },
+  {
+    "id": "daily_2026_06_06",
+    "date": "2026-06-06",
+    "restaurantId": "rest_002",
+    "selectionMode": "manual",
+    "voteSummary": {},
+    "confirmedBy": "admin",
+    "confirmedAt": "2026-06-06T03:15:00.000Z",
+    "isConfirmed": true,
+    "updatedAt": "2026-06-06T03:15:00.000Z"
+  }
+]

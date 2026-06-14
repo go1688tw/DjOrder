@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>數據統計｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="statistics">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero">
+      <p class="eyebrow">Analytics</p>
+      <h1>數據統計</h1>
+      <p class="hero-text">統計餐飲店、餐點、類型、評論與平均星數。</p>
+    </section>
+  </header>
+
+  <main class="site-shell statistics-layout">
+    <section class="glass-card statistics-toolbar">
+      <div class="section-heading">
+        <p class="eyebrow">Overview</p>
+        <h2>資料概況</h2>
+      </div>
+      <div class="form-grid two">
+        <label>日期範圍
+          <select id="statisticsRange" class="sort-select">
+            <option value="all">全部資料</option>
+            <option value="today">今日</option>
+            <option value="7">近 7 天</option>
+            <option value="30">近 30 天</option>
+          </select>
+        </label>
+        <label>排序指標
+          <select id="statisticsSort" class="sort-select">
+            <option value="count">次數高到低</option>
+            <option value="amount">金額高到低</option>
+            <option value="rating">評分高到低</option>
+          </select>
+        </label>
+      </div>
+      <p id="statisticsStatus" class="decode-status">統計資料讀取中。</p>
+    </section>
+
+    <section class="statistics-summary-grid" aria-live="polite">
+      <div class="metric-card">
+        <span>訂單數</span>
+        <strong id="statOrderCount">0</strong>
+      </div>
+      <div class="metric-card">
+        <span>訂餐金額</span>
+        <strong id="statTotalAmount">$0</strong>
+      </div>
+      <div class="metric-card">
+        <span>評論數</span>
+        <strong id="statReviewCount">0</strong>
+      </div>
+      <div class="metric-card">
+        <span>平均星數</span>
+        <strong id="statAverageRating">0.0</strong>
+      </div>
+    </section>
+
+    <section class="glass-card statistics-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Restaurants</p>
+        <h2>餐飲店累加次數</h2>
+      </div>
+      <div id="restaurantStats" class="stat-chart-list"></div>
+    </section>
+
+    <section class="glass-card statistics-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Menu</p>
+        <h2>餐點累加次數</h2>
+      </div>
+      <div id="menuStats" class="stat-chart-list"></div>
+    </section>
+
+    <section class="glass-card statistics-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Category</p>
+        <h2>同類型餐點累加次數</h2>
+      </div>
+      <div id="categoryStats" class="stat-chart-list"></div>
+    </section>
+
+    <section class="glass-card statistics-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Reviews</p>
+        <h2>評論與平均星數</h2>
+      </div>
+      <div id="reviewStats" class="stat-chart-list"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/statistics.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

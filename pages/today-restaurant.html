@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本日餐飲｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="today-restaurant">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero admin-hero">
+      <p class="eyebrow">Today decision</p>
+      <h1>決定今天吃哪間</h1>
+      <p class="hero-text">選定今日餐飲店後，今日訂餐頁會直接顯示該店 MENU。</p>
+    </section>
+  </header>
+
+  <main class="site-shell decision-layout">
+    <section class="control-panel glass-card decision-toolbar">
+      <label for="decisionDate">選擇日期</label>
+      <div class="form-grid three">
+        <input id="decisionDate" class="form-input" type="date">
+        <select id="decisionRestaurant" class="sort-select" aria-label="選擇今日店家"></select>
+        <button id="randomDecision" class="btn ghost" type="button">隨機選店</button>
+      </div>
+      <div class="admin-actions-row">
+        <button id="confirmDecision" class="btn primary" type="button">確認今日餐飲</button>
+        <span id="decisionStatus" class="decode-status">選一間店家後確認。</span>
+      </div>
+    </section>
+
+    <section class="glass-card decision-card">
+      <p class="eyebrow">Selected</p>
+      <h2 id="decisionRestaurantName">尚未選擇</h2>
+      <p id="decisionRestaurantMeta" class="meta">確認後會同步到今日訂餐頁。</p>
+      <div id="decisionMenuPreview" class="order-menu-grid"></div>
+    </section>
+
+    <section class="glass-card decision-card">
+      <p class="eyebrow">Vote result</p>
+      <h2>投票結果</h2>
+      <p id="voteResultMeta" class="meta">讀取投票資料中。</p>
+      <form id="voteReconnectForm" class="review-form vote-reconnect-form" hidden>
+        <div class="form-grid two">
+          <label>帳號
+            <input id="voteReconnectUsername" class="form-input" type="text" autocomplete="username" value="admin">
+          </label>
+          <label>密碼
+            <input id="voteReconnectPassword" class="form-input" type="password" autocomplete="current-password">
+          </label>
+        </div>
+        <button class="btn primary" type="submit">連接當日投票</button>
+        <p id="voteReconnectStatus" class="decode-status" aria-live="polite"></p>
+      </form>
+      <div id="voteResultList" class="vote-result-list"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/todayRestaurant.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

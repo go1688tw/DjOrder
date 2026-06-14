@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>替換圖片｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="edit-restaurant-images">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero admin-hero">
+      <p class="eyebrow">Image switcher</p>
+      <h1>替換圖片</h1>
+      <p class="hero-text">從 Google Drive 媒體庫挑選圖片，套用到首頁、點餐頁或菜單項目。</p>
+    </section>
+  </header>
+
+  <main class="site-shell image-switcher-layout">
+    <section class="glass-card image-switcher-panel">
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow">Target</p>
+          <h2>選擇替換位置</h2>
+        </div>
+      </div>
+      <form id="imageSwitchForm" class="review-form admin-form">
+        <label>圖片用途
+          <select id="imageUsageType" class="sort-select">
+            <option value="restaurantCover">首頁店家卡片</option>
+            <option value="restaurantOrder">點餐頁店家圖</option>
+            <option value="menuItem">菜單餐點圖</option>
+          </select>
+        </label>
+        <label>店家
+          <select id="imageRestaurantId" class="sort-select"></select>
+        </label>
+        <label id="imageMenuField" hidden>菜單項目
+          <select id="imageMenuItemId" class="sort-select"></select>
+        </label>
+        <label>媒體圖片
+          <select id="imageMediaId" class="sort-select"></select>
+        </label>
+        <div class="media-preview image-switch-preview" id="imageSwitchPreview">
+          <span>選擇媒體後預覽</span>
+        </div>
+        <button class="btn primary" type="submit" disabled>套用圖片</button>
+        <p id="imageSwitchStatus" class="decode-status">圖片資料會寫入 Google Sheets / localStorage 對應欄位。</p>
+      </form>
+    </section>
+
+    <section class="media-library-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Current</p>
+        <h2>目前圖片引用</h2>
+        <p id="imageReferenceSummary" class="result-summary">載入引用中...</p>
+      </div>
+      <div id="imageReferenceGrid" class="media-library-grid"></div>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/editRestaurantImages.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

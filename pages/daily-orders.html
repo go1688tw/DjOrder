@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日訂餐｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="daily-orders">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero">
+      <p class="eyebrow">Daily orders</p>
+      <h1>每日訂餐</h1>
+      <p class="hero-text">查看今日訂單、切換付款或取消狀態，快速掌握金額與數量。</p>
+    </section>
+  </header>
+
+  <main class="site-shell daily-orders-layout">
+    <section class="control-panel glass-card daily-orders-toolbar">
+      <div class="section-heading">
+        <p class="eyebrow">Filter</p>
+        <h2>查詢訂單</h2>
+      </div>
+      <div class="form-grid three">
+        <label>日期
+          <input id="dailyOrderDate" class="form-input" type="date">
+        </label>
+        <label>狀態
+          <select id="dailyOrderStatus" class="sort-select">
+            <option value="all">全部狀態</option>
+            <option value="ordered">已訂餐</option>
+            <option value="paid">已付款</option>
+            <option value="cancelled">取消</option>
+          </select>
+        </label>
+        <label>關鍵字
+          <input id="dailyOrderSearch" class="form-input" type="search" placeholder="座號、餐點、備註">
+        </label>
+      </div>
+      <div class="admin-actions-row">
+        <button id="todayOrdersButton" class="btn ghost" type="button">今天</button>
+        <button id="refreshOrdersButton" class="btn primary" type="button">重新讀取</button>
+        <span id="dailyOrderStatusText" class="decode-status">讀取訂單中。</span>
+      </div>
+    </section>
+
+    <section class="control-panel glass-card daily-history-toolbar">
+      <div class="section-heading">
+        <p class="eyebrow">History</p>
+        <h2>歷史分析</h2>
+      </div>
+      <div class="form-grid three">
+        <label>區間
+          <select id="dailyHistoryRange" class="sort-select">
+            <option value="7">近 7 天</option>
+            <option value="30">近 30 天</option>
+            <option value="90">近 90 天</option>
+            <option value="all">全部資料</option>
+            <option value="custom">自訂區間</option>
+          </select>
+        </label>
+        <label>開始日期
+          <input id="dailyHistoryStart" class="form-input" type="date">
+        </label>
+        <label>結束日期
+          <input id="dailyHistoryEnd" class="form-input" type="date">
+        </label>
+      </div>
+    </section>
+
+    <section class="daily-summary-grid" aria-live="polite">
+      <div class="metric-card">
+        <span>訂單數</span>
+        <strong id="dailyOrderCount">0</strong>
+      </div>
+      <div class="metric-card">
+        <span>總金額</span>
+        <strong id="dailyOrderAmount">$0</strong>
+      </div>
+      <div class="metric-card">
+        <span>餐點數量</span>
+        <strong id="dailyOrderQuantity">0</strong>
+      </div>
+      <div class="metric-card">
+        <span>已付款</span>
+        <strong id="dailyPaidAmount">$0</strong>
+      </div>
+    </section>
+
+    <section class="daily-summary-grid daily-history-summary-grid" aria-live="polite">
+      <div class="metric-card">
+        <span>歷史天數</span>
+        <strong id="historyActiveDays">0</strong>
+      </div>
+      <div class="metric-card">
+        <span>歷史訂單</span>
+        <strong id="historyOrderCount">0</strong>
+      </div>
+      <div class="metric-card">
+        <span>歷史金額</span>
+        <strong id="historyOrderAmount">$0</strong>
+      </div>
+      <div class="metric-card">
+        <span>日均金額</span>
+        <strong id="historyAverageAmount">$0</strong>
+      </div>
+    </section>
+
+    <section class="glass-card daily-orders-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Orders</p>
+        <h2>訂單列表</h2>
+      </div>
+      <div id="dailyOrderList" class="daily-order-list"></div>
+    </section>
+
+    <aside class="glass-card daily-orders-panel daily-breakdown-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Items</p>
+        <h2>餐點統計</h2>
+      </div>
+      <div id="dailyItemBreakdown" class="daily-breakdown-list"></div>
+    </aside>
+
+    <section class="daily-history-grid">
+      <article class="glass-card daily-history-panel daily-history-trend">
+        <div class="section-heading">
+          <p class="eyebrow">Trend</p>
+          <h2>金額與數量趨勢</h2>
+        </div>
+        <div id="dailyTrendChart" class="stat-chart-list"></div>
+      </article>
+      <article class="glass-card daily-history-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Status</p>
+          <h2>狀態統計</h2>
+        </div>
+        <div id="dailyStatusChart" class="stat-chart-list"></div>
+      </article>
+      <article class="glass-card daily-history-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Types</p>
+          <h2>餐點類型</h2>
+        </div>
+        <div id="dailyCategoryChart" class="stat-chart-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/dailyOrders.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "media_rest_001_cover",
+    "fileName": "classic-rice-bowl-cover.jpg",
+    "mimeType": "image/jpeg",
+    "sizeKb": 0,
+    "width": 1200,
+    "height": 800,
+    "src": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80",
+    "alt": "Rice bowl restaurant cover",
+    "uploadedAt": "2026-06-02T13:30:00+08:00",
+    "usage": [
+      {
+        "type": "restaurantCover",
+        "restaurantId": "rest_001"
+      }
+    ]
+  },
+  {
+    "id": "media_rest_002_cover",
+    "fileName": "beef-noodle-cover.jpg",
+    "mimeType": "image/jpeg",
+    "sizeKb": 0,
+    "width": 1200,
+    "height": 800,
+    "src": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=80",
+    "alt": "Noodle restaurant cover",
+    "uploadedAt": "2026-06-02T13:30:00+08:00",
+    "usage": [
+      {
+        "type": "restaurantCover",
+        "restaurantId": "rest_002"
+      }
+    ]
+  },
+  {
+    "id": "media_rest_003_cover",
+    "fileName": "ramen-cover.jpg",
+    "mimeType": "image/jpeg",
+    "sizeKb": 0,
+    "width": 1200,
+    "height": 800,
+    "src": "https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=900&q=80",
+    "alt": "Ramen restaurant cover",
+    "uploadedAt": "2026-06-02T13:30:00+08:00",
+    "usage": [
+      {
+        "type": "restaurantCover",
+        "restaurantId": "rest_003"
+      }
+    ]
+  },
+  {
+    "id": "media_rest_004_cover",
+    "fileName": "noodle-soup-cover.jpg",
+    "mimeType": "image/jpeg",
+    "sizeKb": 0,
+    "width": 1200,
+    "height": 800,
+    "src": "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=900&q=80",
+    "alt": "Soup noodle restaurant cover",
+    "uploadedAt": "2026-06-02T13:30:00+08:00",
+    "usage": [
+      {
+        "type": "restaurantCover",
+        "restaurantId": "rest_004"
+      }
+    ]
+  }
+]

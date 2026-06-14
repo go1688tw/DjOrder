@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="admin">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單" hidden style="display:none"></nav>
+  </header>
+
+  <main class="site-shell admin-shell-layout">
+    <section class="glass-card admin-login-panel" id="adminLoginPanel">
+      <div class="editor-heading">
+        <div>
+          <p class="eyebrow">Access</p>
+          <h2>管理登入</h2>
+        </div>
+      </div>
+      <form id="adminLoginForm" class="review-form admin-form">
+        <label>帳號
+          <input id="adminUsername" class="form-input" type="text" autocomplete="username" required>
+        </label>
+        <label>密碼
+          <input id="adminPassword" class="form-input" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn primary" type="submit">登入</button>
+        <p id="adminLoginStatus" class="decode-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <aside class="glass-card admin-tree-sidebar" id="adminTreeSidebar" hidden>
+      <div class="admin-tree-header">
+        <p id="adminDashboardStatus" class="decode-status" aria-live="polite"></p>
+      </div>
+      <div id="adminTreeNav" class="admin-tree-nav" aria-label="功能選單"></div>
+    </aside>
+
+    <section class="admin-dashboard-panel" id="adminDashboardPanel" hidden>
+      <section class="admin-console-section" data-admin-section="overview">
+        <div class="section-heading">
+          <h2 id="adminWelcomeTitle">管理功能</h2>
+        </div>
+        <div class="admin-dashboard-grid" id="adminDashboardGrid"></div>
+      </section>
+
+      <section class="glass-card admin-console-frame-section" data-admin-section="frame" hidden>
+        <div class="admin-frame-toolbar">
+          <div>
+            <h2 id="adminFrameTitle">功能</h2>
+          </div>
+          <a class="btn ghost" id="adminFrameOpenLink" href="#" target="_blank" rel="noopener">另開頁面</a>
+        </div>
+        <iframe id="adminWorkspaceFrame" class="admin-workspace-frame" title="功能工作區"></iframe>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/admin.js?v=2026061401"></script>
+</body>
+</html>
+
+
+

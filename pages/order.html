@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今日訂餐｜德鍵中餐吃什麼？</title>
+  <link rel="stylesheet" href="../assets/css/style.css?v=2026061401">
+</head>
+<body data-page="order">
+  <div class="aurora-bg"></div>
+  <header class="site-shell hero compact-hero">
+    <nav class="top-nav" id="siteNav" aria-label="主選單"></nav>
+    <section class="hero-copy only-search-hero">
+      <p class="eyebrow">Order flow</p>
+      <h1>今日訂餐</h1>
+      <p class="hero-text">本日餐飲確認後，這裡會顯示該店 MENU。</p>
+    </section>
+  </header>
+
+  <main class="site-shell order-layout">
+    <section class="glass-card order-hero-panel">
+      <p class="eyebrow" id="orderDateLabel">Today</p>
+      <h2 id="orderRestaurantName">讀取今日店家中</h2>
+      <p id="orderRestaurantMeta" class="meta">若尚未確認，請先到本日餐飲頁決定店家。</p>
+      <div class="hero-actions">
+        <a class="btn ghost" href="today-restaurant.html">本日餐飲</a>
+        <a id="orderMapLink" class="btn primary" href="#" target="_blank" rel="noopener">查看地圖</a>
+      </div>
+    </section>
+
+    <section class="order-menu-section">
+      <div class="section-heading">
+        <p class="eyebrow">Menu</p>
+        <h2>今日可點餐點</h2>
+      </div>
+      <div id="todayMenuList" class="order-menu-grid"></div>
+    </section>
+  </main>
+
+  <button id="openCheckout" class="floating-cart-button" type="button" aria-label="開啟訂餐資料" aria-haspopup="dialog" aria-controls="checkoutOverlay">
+    <span aria-hidden="true">🛒</span>
+    <strong id="floatingCartQuantity">0</strong>
+    <small id="floatingCartAmount">$0</small>
+  </button>
+
+  <div id="checkoutOverlay" class="checkout-overlay" aria-hidden="true">
+    <div class="checkout-backdrop" data-checkout-close="true"></div>
+    <section class="glass-card order-form-panel checkout-modal" id="orderFormPanel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button id="closeCheckout" class="checkout-close" type="button" aria-label="關閉訂餐資料">×</button>
+      <div class="section-heading">
+        <p class="eyebrow">Checkout</p>
+        <h2 id="checkoutTitle">訂餐資料</h2>
+      </div>
+      <form id="orderForm" class="review-form order-form">
+        <div class="form-grid two">
+          <label>座號
+            <select id="seatNumber" class="form-input" required>
+              <option value="">請選擇座號</option>
+            </select>
+          </label>
+          <label>整張訂單備註
+            <input id="orderNote" class="form-input" type="text" placeholder="例如：一起結帳、晚點拿">
+          </label>
+        </div>
+        <div class="order-stat-grid" aria-live="polite">
+          <div class="metric-card">
+            <span>總金額</span>
+            <strong id="orderTotalAmount">$0</strong>
+          </div>
+          <div class="metric-card">
+            <span>餐點數量</span>
+            <strong id="orderTotalQuantity">0</strong>
+          </div>
+          <div class="metric-card">
+            <span>訂購項目</span>
+            <strong id="orderItemCount">0</strong>
+          </div>
+        </div>
+        <p id="orderSelectionSummary" class="decode-status">選擇餐點數量後，這裡會即時計算金額。</p>
+        <div class="hero-actions">
+          <button id="submitOrder" class="btn primary" type="submit" disabled>送出訂單</button>
+          <button id="clearOrder" class="btn ghost" type="button">清空數量</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/crypto.js?v=2026061401"></script>
+  <script src="../assets/js/seedData.js?v=2026061401"></script>
+  <script src="../assets/js/googleSheetsAdapter.js?v=2026061401"></script>
+  <script src="../assets/js/dataStore.js?v=2026061401"></script>
+  <script src="../assets/js/auth.js?v=2026061401"></script>
+  <script src="../assets/js/uiUtils.js?v=2026061401"></script>
+  <script src="../assets/js/nav.js?v=2026061401"></script>
+  <script src="../assets/js/orders.js?v=2026061401"></script>
+</body>
+</html>
+
+
+
