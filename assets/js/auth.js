@@ -1,7 +1,6 @@
 window.TFoodAuth = (function () {
   const sessionKey = "TFoodOrder:authPayload";
   const legacySessionKey = sessionKey;
-  const adminIniPath = "data/admin.ini";
   const clientSessionTtlMs = 24 * 60 * 60 * 1000;
 
   function savePayload(payload) {
@@ -12,50 +11,11 @@ window.TFoodAuth = (function () {
   }
 
   async function confirmPassword(password, username = "admin") {
+    // 管理者登入只信任 Google Apps Script 後端驗證；
+    // 已移除前端 admin.ini／settings.json 密碼雜湊備援，避免公開雜湊被離線破解或繞過。
     const remotePayload = await tryRemoteLogin(username, password);
     if (remotePayload?.token) return remotePayload;
-
-    const settings = await TFoodDataStore.getSettings();
-    const allowIniFallback = shouldAllowIniFallback(settings, remotePayload);
-    if (shouldRequireRemoteLogin(settings, remotePayload, allowIniFallback)) {
-      throw new Error(remotePayload?.message || "Google 管理登入失敗；正式站需使用 Google Sheets Users 帳號登入，不能改用本機密碼。");
-    }
-
-    let iniConfig = null;
-    try {
-      iniConfig = await loadAdminIni();
-    } catch (error) {
-      console.warn("admin.ini 無法載入，改用備援驗證流程。", error);
-    }
-
-    if (iniConfig && iniConfig.username) {
-      const iniPayload = await verifyIniPassword(iniConfig, password, username);
-      if (remotePayload?.remoteLoginFailed) {
-        iniPayload.remoteFallback = true;
-        iniPayload.remoteFallbackReason = remotePayload.message || "Google login unavailable.";
-      }
-      savePayload(iniPayload);
-      return iniPayload;
-    }
-
-    if (remotePayload?.remoteLoginFailed && !isLocalRuntime()) {
-      throw new Error(remotePayload?.message || "Google login unavailable; admin.ini fallback is not configured.");
-    }
-
-    const isValid = await TFoodCrypto.verifyPassword(password, settings.passwordSecurity);
-    if (!isValid) {
-      throw new Error("密碼錯誤，無法解碼管理資料。");
-    }
-
-    const decodedPayload = await TFoodCrypto.decryptJson(settings.encryptedAdminChallenge, password);
-    const payload = {
-      ...decodedPayload,
-      username,
-      source: "localSettings",
-      loggedInAt: new Date().toISOString()
-    };
-    savePayload(payload);
-    return payload;
+    throw new Error(remotePayload?.message || "Google 管理登入失敗，請稍後再試或確認帳號密碼。");
   }
 
   async function tryRemoteLogin(username, password) {
@@ -81,19 +41,6 @@ window.TFoodAuth = (function () {
     }
   }
 
-  function shouldRequireRemoteLogin(settings, remotePayload, allowIniFallback = false) {
-    if (!settings?.googleSheets?.enabled || !settings.googleSheets.scriptUrl) return false;
-    if (isLocalRuntime()) return false;
-    return !!remotePayload?.remoteLoginFailed && !allowIniFallback;
-  }
-
-  function shouldAllowIniFallback(settings, remotePayload) {
-    if (!remotePayload?.remoteLoginFailed) return true;
-    if (isLocalRuntime()) return true;
-    return !!settings?.googleSheets?.allowAdminIniFallbackOnRemoteTimeout
-      && !!remotePayload.recoverableRemoteFailure;
-  }
-
   function getRemoteErrorMessage(error) {
     const candidates = [
       error?.message,
@@ -112,69 +59,6 @@ window.TFoodAuth = (function () {
       error?.responseText
     ].filter(Boolean).join(" ").toLowerCase();
     return /timeout|timed\s*out|network|failed to fetch|postmessage|without postmessage|google apps script/.test(text);
-  }
-
-  function isLocalRuntime() {
-    const host = String(location.hostname || "").toLowerCase();
-    return location.protocol === "file:"
-      || host === "localhost"
-      || host === "127.0.0.1"
-      || host === "::1";
-  }
-
-  async function verifyIniPassword(config, password, username = "admin") {
-    if (String(config.username).toLowerCase() !== String(username || "").toLowerCase()) {
-      throw new Error("帳號錯誤，請確認管理者帳號。");
-    }
-    const passwordSecurity = {
-      algorithm: config["passwordSecurity.algorithm"] || "PBKDF2-SHA256",
-      iterations: Number(config["passwordSecurity.iterations"] || 120000),
-      salt: config["passwordSecurity.salt"] || "",
-      hash: config["passwordSecurity.hash"] || ""
-    };
-    const isValid = await TFoodCrypto.verifyPassword(password, passwordSecurity);
-    if (!isValid) throw new Error("密碼錯誤，請確認管理者密碼。");
-    return {
-      userId: config.username,
-      username: config.username,
-      displayName: config.displayName || config.username,
-      role: config.role || "admin",
-      source: "adminIni",
-      loggedInAt: new Date().toISOString()
-    };
-  }
-
-  async function loadAdminIni() {
-    const response = await fetch(resolvePath(adminIniPath), { cache: "no-store" });
-    if (!response.ok) throw new Error("admin.ini not found.");
-    return parseIni(await response.text()).admin || {};
-  }
-
-  function parseIni(text) {
-    const output = {};
-    let section = "";
-    String(text || "").split(/\r?\n/).forEach((line) => {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith(";") || trimmed.startsWith("#")) return;
-      const sectionMatch = trimmed.match(/^\[([^\]]+)\]$/);
-      if (sectionMatch) {
-        section = sectionMatch[1].trim();
-        output[section] = output[section] || {};
-        return;
-      }
-      const separator = trimmed.indexOf("=");
-      if (separator < 0) return;
-      const key = trimmed.slice(0, separator).trim();
-      const value = trimmed.slice(separator + 1).trim();
-      if (section) output[section][key] = value;
-      else output[key] = value;
-    });
-    return output;
-  }
-
-  function resolvePath(path) {
-    const isPageFolder = location.pathname.includes("/pages/");
-    return isPageFolder ? `../${path}` : path;
   }
 
   function normalizeSessionPayload(payload) {

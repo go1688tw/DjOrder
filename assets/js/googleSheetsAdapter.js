@@ -346,6 +346,19 @@ window.TFoodGoogleSheetsAdapter = (function () {
     });
   }
 
+  function isTrustedAppsScriptOrigin(origin) {
+    // 只接受 Google Apps Script 回傳的 postMessage，避免其他視窗偽造同步結果。
+    try {
+      const { protocol, hostname } = new URL(String(origin || ""));
+      if (protocol !== "https:") return false;
+      return hostname === "script.google.com"
+        || hostname === "script.googleusercontent.com"
+        || hostname.endsWith(".googleusercontent.com");
+    } catch (error) {
+      return false;
+    }
+  }
+
   function isAppsScriptUrl(url) {
     return /https:\/\/script\.google\.com\/macros\//i.test(String(url || ""));
   }
@@ -418,6 +431,7 @@ window.TFoodGoogleSheetsAdapter = (function () {
     });
 
     function onMessage(event) {
+      if (!isTrustedAppsScriptOrigin(event.originalEvent?.origin)) return;
       const response = event.originalEvent?.data;
       if (!response || response.requestId !== requestId) return;
       cleanup();

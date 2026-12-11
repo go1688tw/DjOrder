@@ -1039,23 +1039,6 @@ window.TFoodSeedData = {
     }
   ],
   "settings": {
-    "passwordSecurity": {
-      "algorithm": "PBKDF2-SHA256",
-      "iterations": 120000,
-      "salt": "tu5fdw2BMxgsUcrZoIRK2g==",
-      "hash": "s9Hil9+dXoobPrzhTtvRPhxXlCCgDGLf+BIFqGNXjGQ=",
-      "note": "管理密碼不以明文保存；前端輸入密碼後以 PBKDF2-SHA256 比對 salt/hash。"
-    },
-    "encryptedAdminChallenge": {
-      "encrypted": true,
-      "algorithm": "AES-GCM",
-      "kdf": "PBKDF2-SHA256",
-      "iterations": 120000,
-      "salt": "2WcSoqqwukjjFopcThEYWg==",
-      "iv": "3jWmarDsi+DBQoF8",
-      "tag": "2OFOxtUxWqZ0mo4Fuhla/g==",
-      "cipherText": "InwTrFL43/5/H5VSkSzuhM2gJ8tqm8F8UW/YuNFyJ3rdHccBwu5TrVXpmsYms5tqumx5nUyklcuy7u8081JXQ06kaF+KUOfcW1C96DXeC0m96XRTiaz91IWxR3czIfsOMPcb+P7N32dJoUHXAe4pJ2B7sTeYZoZwF6lDATGd1khBqk4w4IGKpTwt8gv3NQeUhoGlYo2IDBgb6mKqRL9Qiw2t2lvazofW2arxzeWMgBL9W0DG/w46"
-    },
     "deliveryCenter": {
       "label": "台南市中西區西門路二段40號",
       "lat": 22.9952867,
@@ -1083,7 +1066,7 @@ window.TFoodSeedData = {
       "enabled": true,
       "scriptUrl": "https://script.google.com/macros/s/AKfycbwY59twCn_q32bmPUUSE5KcQwo7sdkVQEAy7v6PIyAosnWUnf5mGDU05OMK65KCBPeELQ/exec",
       "timeoutMs": 15000,
-      "allowAdminIniFallbackOnRemoteTimeout": true,
+      "allowAdminIniFallbackOnRemoteTimeout": false,
       "forms": {
         "restaurantIntake": "",
         "menuIntake": "",
